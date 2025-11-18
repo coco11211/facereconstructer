@@ -1,0 +1,51 @@
+{
+  "name": "face-analysis-pro",
+  "version": "1.0.0",
+  "description": "Professional Face Analysis Application with Depth Mapping, Landmark Detection, and Artistic Filters",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "concurrently \"npm run start:react\" \"wait-on http://localhost:3000 && npm run start:electron\"",
+    "start:react": "cd frontend && npm start",
+    "start:electron": "electron .",
+    "build": "cd frontend && npm run build",
+    "build:win": "npm run build && electron-builder --win",
+    "postinstall": "cd frontend && npm install && cd ../backend && pip install -r requirements.txt"
+  },
+  "build": {
+    "appId": "com.faceanalysis.pro",
+    "productName": "Face Analysis Pro",
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.ico"
+    },
+    "files": [
+      "electron/**/*",
+      "frontend/build/**/*",
+      "backend/**/*",
+      "!backend/__pycache__",
+      "!backend/*.pyc"
+    ],
+    "extraResources": [
+      {
+        "from": "backend",
+        "to": "backend",
+        "filter": ["**/*"]
+      }
+    ]
+  },
+  "keywords": ["face-analysis", "depth-map", "landmarks", "computer-vision"],
+  "author": "Face Analysis Pro",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "electron": "^28.1.0",
+    "electron-builder": "^24.9.1",
+    "wait-on": "^7.2.0"
+  },
+  "dependencies": {
+    "electron-is-dev": "^2.0.0"
+  }
+}
